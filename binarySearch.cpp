@@ -1,10 +1,12 @@
 #include <iostream>
 using namespace std;
 
-int element[10];
-int nPanjang;
-int X;
+// Variabel global untuk binary search
+int element[10];    // Array maksimal 10 elemen
+int nPanjang;       // Jumlah elemen yang dimasukkan
+int X;              // Nilai yang dicari
 
+// Fungsi untuk input data array
 void input()
 {
     while (true)
@@ -30,6 +32,7 @@ void input()
     }
 }
 
+// Algoritma Bubble Sort untuk mengurutkan array secara ascending
 void bubbleSortArray()
 {
     int pass = 1;
@@ -39,6 +42,7 @@ void bubbleSortArray()
         {
             if (element[j] > element[j + 1])
             {
+                // Tukar posisi jika elemen sebelumnya lebih besar
                 int temp = element[j];
                 element[j] = element[j + 1];
                 element[j + 1] = temp;
@@ -49,6 +53,7 @@ void bubbleSortArray()
     while (pass <= nPanjang - 1);
 }
 
+// Menampilkan array yang sudah diurutkan
 void display()
 {
     cout << "\n==============================\n";
@@ -65,6 +70,7 @@ void display()
     cout << endl;
 }
 
+// Algoritma Binary Search dengan pendekatan divide and conquer
 void binarySearch()
 {
     char ulang;
@@ -80,7 +86,7 @@ void binarySearch()
         int high = nPanjang - 1;
         do
         {
-            int mid = (low + high) / 2;
+            int mid = (low + high) / 2;     // Cari indeks tengah
             if (element[mid] == X)
             {
                 cout << "\n[v] Elemen " << X << " ditemukan pada indeks " << mid << "\n";
@@ -88,11 +94,11 @@ void binarySearch()
             }
             if (X < element[mid])
             {
-                high = mid - 1;
+                high = mid - 1;             // Cari di bagian kiri
             }
             if (X > element[mid])
             {
-                low = mid + 1;
+                low = mid + 1;              // Cari di bagian kanan
             }
         }
         while (low <= high);

@@ -1,9 +1,11 @@
 #include <iostream>
 using namespace std;
 
-int arr[20];
-int n;
+// Variabel global untuk linear search
+int arr[20];    // Array maksimal 20 elemen
+int n;          // Jumlah elemen yang dimasukkan
 
+// Fungsi untuk input data array
 void input()
 {
     while (true)
@@ -30,6 +32,7 @@ void input()
     }
 }
 
+// Menampilkan semua elemen array
 void display()
 {
     cout << "\nElemen array adalah : \n";
@@ -40,6 +43,7 @@ void display()
     cout << endl;
 }
 
+// Algoritma Linear Search dengan pendekatan sequential
 void linearSearch()
 {
     char ch;
@@ -51,7 +55,7 @@ void linearSearch()
 
         int i = 0;
         bool found = false;
-        while (i < n)
+        while (i < n)                       // Cari satu per satu
         {
             if (arr[i] == item)
             {
@@ -75,8 +79,8 @@ void linearSearch()
 
 int main()
 {
-    input();
-    display();
-    linearSearch();
+    input();        // Input data array
+    display();      // Tampilkan array
+    linearSearch(); // Cari elemen
     return 0;
 }

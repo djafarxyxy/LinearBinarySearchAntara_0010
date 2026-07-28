@@ -1,0 +1,17 @@
+*.exe
+*.o
+*.obj
+*.ilk
+*.pdb
+*.idb
+*.user
+*.suo
+.vs/
+build/
+Debug/
+Release/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
